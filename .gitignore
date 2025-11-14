@@ -1,0 +1,6 @@
+debug/
+target/
+result/**/*
+**/*.rs.bk
+*.pdb
+.direnv

@@ -1,0 +1,44 @@
+[package]
+name = "TUIimer"
+version = "0.1.0"
+description = "A minimalist Pomodoro timer application built with Rust and a Text User Interface (TUI). Designed for focused, distraction-free work right in your terminal."
+edition = "2025"
+rust-version = "1.91.1"
+homepage = "https://github.com/CanReader/TUIimer"
+repository = "https://github.com/CanReader/TUIimer"
+readme = "README.md"
+license = "MIT"
+keywords = ["tui", "timer", "countdown", "pomodoro"]
+categories = ["command-line-utilities"]
+exclude = [
+    ".github/*",
+    "result/*",
+    "*.mp3",
+]
+
+[dependencies]
+ratatui = "0.29.0"
+crossterm = { version = "0.28.1", features = ["event-stream", "serde"] }
+color-eyre = "0.6.5"
+futures = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0"
+strum = { version = "0.26.3", features = ["derive"] }
+tokio = { version = "1.45.1", features = ["full"] }
+tokio-stream = "0.1.17"
+tokio-util = "0.7.15"
+tracing = "0.1.41"
+tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }
+directories = "5.0.1"
+clap = { version = "4.5.40", features = ["derive"] }
+time = { version = "0.3.41", features = ["formatting", "local-offset"] }
+notify-rust = "4.11.7"
+rodio = { version = "0.20.1", features = [
+    "symphonia-mp3",
+    "symphonia-wav",
+], default-features = false, optional = true }
+thiserror = { version = "2.0.12", optional = true }
+
+
+[features]
+sound = ["dep:rodio", "dep:thiserror"]
